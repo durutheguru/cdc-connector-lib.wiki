@@ -2,7 +2,7 @@
 
 <br />
 
-#### Introduction
+### Introduction
 
 Change Data Capture (CDC) is a technique used in the field of data management and data integration to capture and track changes made to a database in real-time. It enables the identification and capture of data modifications including: inserts, updates, and deletes, as they occur, and transformation of these changes into a format that can be consumed by other systems or processes.
 
