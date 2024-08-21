@@ -1,4 +1,4 @@
-### CDC Lib Process Flow
+## CDC Lib Process Flow
 - `ConnectorsBootstrapper`:
   <br /><br />
   The first step is registration of the connector configurations on a connector instance. This is to inform connector of what databases and tables we intend to stream change updates. If registration fails (for any reason except already existing connector config), the system throws an exception and the application is prevented from starting up.
@@ -258,7 +258,7 @@ public class CreateUserChangeProcessor {
 
 <br />
 
-### Scalability
+## Scalability
 Scalability is a very important concern given the amount of processing our systems must support regularly. Kafka achieves scalability with concepts like partitions, batching polling, consumer groups, parallel processing etc. CDC-lib currently has leverages for partitioning and consumer groups. You can configure the number of partitions that will be used to create the topics for CDC events. Currently, this value is not configurable per topic. Use the config: `queue.config.topics.partitions` to set the number of partitions for CDC topics. Use the config: `queue.config.topics.replication` to set the replication factor for the CDC topic.
 
 Bear in mind, to reap the full benefits of partitioning, you'll need to have at least n consumer instances for the topic in the consumer group. Where n is the number of partitions. If n is greater than one, then you loose ordering of database events, since data will arrive at different partitions which will be handled in different consumers.
