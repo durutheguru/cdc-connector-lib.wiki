@@ -1,4 +1,4 @@
-### Understanding the code. CDC Lib Process Flow
+### CDC Lib Process Flow
 - `ConnectorsBootstrapper`:
   <br /><br />
   The first step is registration of the connector configurations on a connector instance. This is to inform connector of what databases and tables we intend to stream change updates. If registration fails (for any reason except already existing connector config), the system throws an exception and the application is prevented from starting up.
